@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <script>
+    var BUILD_TAG = '20261018_1150';
+    (function() {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          for (var r of regs) r.unregister();
+        });
+      }
+      if ('caches' in window) {
+        caches.keys().then(function(names) {
+          for (var n of names) caches.delete(n);
+        });
+      }
+      var prev = localStorage.getItem('abhayam_build_tag');
+      if (prev !== BUILD_TAG) {
+        localStorage.setItem('abhayam_build_tag', BUILD_TAG);
+        if (prev) {
+          window.location.reload(true);
+        }
+      }
+    })();
+  </script>
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="ABHAYAM — Elder Healthcare & Support Network">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="ABHAYAM">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+
+  <title>ABHAYAM</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body { margin: 0; padding: 0; background-color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+    /* ── Uniform Text Input & Disabling Browser Spellcheck Squiggles / Underlines ── */
+    input, textarea, [contenteditable], .flt-text-editing {
+      spellcheck: false !important;
+      -webkit-spellcheck: false !important;
+    }
+
+    /* Prevent browser autofill from turning inputs grey or weird colors */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus, 
+    input:-webkit-autofill:active,
+    textarea:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px white inset !important;
+      -webkit-text-fill-color: #1B2A5B !important;
+      caret-color: #1B2A5B !important;
+      transition: background-color 5000s ease-in-out 0s !important;
+    }
+
+    /* Uniform text selection color across the entire web app */
+    ::selection {
+      background: rgba(27, 42, 91, 0.2) !important;
+      color: inherit !important;
+    }
+    ::-moz-selection {
+      background: rgba(27, 42, 91, 0.2) !important;
+      color: inherit !important;
+    }
+
+    /* ── Instant Web Splash Screen: Clean Abhayam Logo + Name with Entrance & Breathing Effect ── */
+    #loading-splash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #FFFFFF;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F8FAFC 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999999;
+      color: #1B2A5B;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .splash-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      max-width: 360px;
+    }
+    .splash-logo-wrap {
+      width: 130px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow: 0 14px 36px rgba(27, 42, 91, 0.09);
+      margin-bottom: 22px;
+      animation: splash-pulse 2s ease-in-out infinite alternate;
+      background: #FFFFFF;
+    }
+    .splash-logo {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+    }
+    .splash-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #1B2A5B;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      animation: splash-fade-up 0.8s ease-out both;
+    }
+    .splash-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748B;
+      letter-spacing: 1px;
+      margin-bottom: 32px;
+      animation: splash-fade-up 1s ease-out both;
+    }
+    .spinner-wrapper {
+      position: relative;
+      width: 28px;
+      height: 28px;
+    }
+    .splash-spinner {
+      width: 100%;
+      height: 100%;
+      border: 2.5px solid rgba(27, 42, 91, 0.12);
+      border-top-color: #1B2A5B;
+      border-radius: 50%;
+      animation: splash-spin 0.75s linear infinite;
+    }
+    @keyframes splash-spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes splash-pulse {
+      0% { transform: scale(0.97); }
+      100% { transform: scale(1.03); }
+    }
+    @keyframes splash-fade-up {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <!-- Razorpay Official Checkout SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    window.openRazorpayWebCheckout = function(optionsJson, successCb, errorCb) {
+      try {
+        var options = JSON.parse(optionsJson);
+        options.handler = function(response) {
+          if (successCb) {
+            successCb(response.razorpay_payment_id || '', response.razorpay_order_id || '', response.razorpay_signature || '');
+          }
+          window.dispatchEvent(new CustomEvent('razorpay_payment_success', {
+            detail: {
+              paymentId: response.razorpay_payment_id || '',
+              orderId: response.razorpay_order_id || '',
+              signature: response.razorpay_signature || ''
+            }
+          }));
+        };
+        options.modal = {
+          ondismiss: function() {
+            if (errorCb) {
+              errorCb(2, 'Payment window closed by user');
+            }
+            window.dispatchEvent(new CustomEvent('razorpay_payment_error', {
+              detail: { code: 2, message: 'Payment window closed by user' }
+            }));
+          }
+        };
+        var rzp = new Razorpay(options);
+        rzp.on('payment.failed', function(response) {
+          var msg = (response.error && response.error.description) ? response.error.description : 'Payment failed';
+          var code = (response.error && response.error.code) ? response.error.code : 1;
+          if (errorCb) {
+            errorCb(code, msg);
+          }
+          window.dispatchEvent(new CustomEvent('razorpay_payment_error', {
+            detail: { code: code, message: msg }
+          }));
+        });
+        rzp.open();
+      } catch (err) {
+        if (errorCb) {
+          errorCb(1, err.toString());
+        }
+        window.dispatchEvent(new CustomEvent('razorpay_payment_error', {
+          detail: { code: 1, message: err.toString() }
+        }));
+      }
+    };
+  </script>
+
+  <script>
+    // Unregister legacy service workers
+    (function () {
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (r) { r.unregister(); });
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    })();
+
+    // Emergency alert chime (Web Audio) — unlocked on first user interaction.
+    window._abhayamAudioCtx = null;
+    function getAbhayamAudioContext() {
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!window._abhayamAudioCtx) window._abhayamAudioCtx = new AudioCtx();
+        if (window._abhayamAudioCtx.state === 'suspended') window._abhayamAudioCtx.resume();
+        return window._abhayamAudioCtx;
+      } catch (e) { return null; }
+    }
+    ['click', 'touchstart', 'keydown', 'mousedown'].forEach(function (evt) {
+      document.addEventListener(evt, function () { getAbhayamAudioContext(); }, { passive: true });
+    });
+    window.playAbhayamChime = function () {
+      try {
+        var ctx = getAbhayamAudioContext();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        var now = ctx.currentTime;
+        for (var i = 0; i < 5; i++) {
+          var t = now + (i * 0.95);
+          var o1 = ctx.createOscillator(), g1 = ctx.createGain();
+          o1.type = 'sine'; o1.frequency.setValueAtTime(880, t);
+          g1.gain.setValueAtTime(0.5, t); g1.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          o1.connect(g1); g1.connect(ctx.destination); o1.start(t); o1.stop(t + 0.22);
+          var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+          o2.type = 'triangle'; o2.frequency.setValueAtTime(659.25, t + 0.2);
+          g2.gain.setValueAtTime(0.5, t + 0.2); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+          o2.connect(g2); g2.connect(ctx.destination); o2.start(t + 0.2); o2.stop(t + 0.45);
+          var o3 = ctx.createOscillator(), g3 = ctx.createGain();
+          o3.type = 'sine'; o3.frequency.setValueAtTime(1046.5, t + 0.43);
+          g3.gain.setValueAtTime(0.45, t + 0.43); g3.gain.exponentialRampToValueAtTime(0.001, t + 0.90);
+          o3.connect(g3); g3.connect(ctx.destination); o3.start(t + 0.43); o3.stop(t + 0.90);
+        }
+      } catch (e) { console.error('Audio play error:', e); }
+    };
+    window.playAbhayamUpdateChime = function () {
+      try {
+        var ctx = getAbhayamAudioContext();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        var now = ctx.currentTime;
+        var o1 = ctx.createOscillator(), g1 = ctx.createGain();
+        o1.type = 'sine'; o1.frequency.setValueAtTime(523.25, now);
+        g1.gain.setValueAtTime(0.45, now); g1.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        o1.connect(g1); g1.connect(ctx.destination); o1.start(now); o1.stop(now + 0.22);
+
+        var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+        o2.type = 'sine'; o2.frequency.setValueAtTime(659.25, now + 0.18);
+        g2.gain.setValueAtTime(0.45, now + 0.18); g2.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        o2.connect(g2); g2.connect(ctx.destination); o2.start(now + 0.18); o2.stop(now + 0.42);
+
+        var o3 = ctx.createOscillator(), g3 = ctx.createGain();
+        o3.type = 'triangle'; o3.frequency.setValueAtTime(783.99, now + 0.38);
+        g3.gain.setValueAtTime(0.5, now + 0.38); g3.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+        o3.connect(g3); g3.connect(ctx.destination); o3.start(now + 0.38); o3.stop(now + 0.85);
+      } catch (e) {}
+    };
+  </script>
+</head>
+<body>
+  <!-- Instant Web Splash Screen: rendered immediately before Flutter engine loads -->
+  <div id="loading-splash">
+    <div class="splash-container">
+      <div class="splash-logo-wrap">
+        <img class="splash-logo" src="logo.png" alt="ABHAYAM Logo" />
+      </div>
+      <div class="splash-title">ABHAYAM</div>
+      <div class="splash-subtitle">Elder Healthcare &amp; Support Network</div>
+      <div class="spinner-wrapper">
+        <div class="splash-spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var buildVer = typeof BUILD_TAG !== 'undefined' ? BUILD_TAG : '20260920_2130';
+    var splashDismissed = false;
+
+    function dismissSplash() {
+      if (splashDismissed) return;
+      splashDismissed = true;
+      var splash = document.getElementById('loading-splash');
+      if (splash) {
+        splash.style.opacity = '0';
+        splash.style.transform = 'scale(1.02)';
+        setTimeout(function() {
+          if (splash && splash.parentNode) {
+            splash.parentNode.removeChild(splash);
+          }
+        }, 360);
+      }
+    }
+
+    // Dismiss splash screen as soon as Flutter renders its first frame
+    window.addEventListener('flutter-first-frame', dismissSplash);
+
+    // Dynamic status text for smooth user experience
+    setTimeout(function() {
+      var st = document.getElementById('splash-status-text');
+      if (st && !splashDismissed) st.textContent = 'Initializing dashboard...';
+    }, 1800);
+
+    // Safety fallback: dismiss after 7 seconds even if event didn't trigger
+    setTimeout(dismissSplash, 7000);
+
+    // Unregister legacy service workers
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        for (var r of regs) r.unregister();
+      });
+    }
+
+    // Load Flutter bootstrap script with build version and cache buster
+    var s = document.createElement('script');
+    s.src = 'flutter_bootstrap.js?v=' + buildVer + '&t=' + Date.now();
+    s.async = true;
+    document.body.appendChild(s);
+  </script>
+</body>
+</html>

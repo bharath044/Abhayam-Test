@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Abhayam App - Elder Care Support Network</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      color: #ffffff;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 28px;
+      padding: 40px 28px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    .logo-box {
+      width: 90px;
+      height: 90px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 12px;
+      margin: 0 auto 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    h1 { font-size: 26px; font-weight: 800; color: #ffffff; margin-bottom: 4px; letter-spacing: 0.5px; }
+    p.subtitle { font-size: 14px; color: #94A3B8; margin-bottom: 18px; font-weight: 500; }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34D399;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 16px 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-download:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(16, 185, 129, 0.5); }
+    .btn-download:active { transform: translateY(0); }
+    .footer-text { margin-top: 18px; font-size: 12px; color: #64748B; line-height: 1.5; }
+    
+    /* Credentials Section */
+    .creds-section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+    .creds-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .creds-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 480px) {
+      .creds-grid { grid-template-columns: 1fr; }
+    }
+    .cred-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 12px 14px;
+      transition: background 0.2s;
+    }
+    .cred-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .cred-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: #38BDF8;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .cred-line {
+      font-size: 13px;
+      color: #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+    }
+    .cred-line span { color: #94A3B8; font-size: 12px; }
+    .cred-val { font-weight: 700; font-family: monospace, sans-serif; letter-spacing: 0.5px; }
+
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+    .badge-item { display: flex; align-items: center; gap: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo-box">
+      <img src="logo.png" alt="Abhayam Logo">
+    </div>
+    <h1>ABHAYAM</h1>
+    <p class="subtitle">Bhuvana Dharmam Trust</p>
+    <div class="badge">Official Android Release v1.0.6</div>
+    
+    <a href="app-release.apk" class="btn-download" id="dlBtn" download="Abhayam-App-Release.apk">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      Download APK (56 MB)
+    </a>
+
+    <p class="footer-text">
+      Tap the button above to download the APK.<br>
+      Safe &amp; Verified Official Android Package.
+    </p>
+
+    <!-- Demo Credentials Section -->
+    <div class="creds-section">
+      <div class="creds-title">🔑 Demo Test Logins</div>
+      <div class="creds-grid">
+        <div class="cred-card">
+          <div class="cred-role">👑 Super Admin</div>
+          <div class="cred-line"><span>Mobile:</span> <span class="cred-val">9111111111</span></div>
+          <div class="cred-line"><span>Password:</span> <span class="cred-val">admin123</span></div>
+        </div>
+
+        <div class="cred-card">
+          <div class="cred-role">📞 Coordinator</div>
+          <div class="cred-line"><span>Mobile:</span> <span class="cred-val">9222222222</span></div>
+          <div class="cred-line"><span>Password:</span> <span class="cred-val">coord123</span></div>
+        </div>
+
+        <div class="cred-card">
+          <div class="cred-role">🚙 Field Executive</div>
+          <div class="cred-line"><span>Mobile:</span> <span class="cred-val">9500011111</span></div>
+          <div class="cred-line"><span>Password:</span> <span class="cred-val">password123</span></div>
+        </div>
+
+        <div class="cred-card">
+          <div class="cred-role">🤝 Volunteer</div>
+          <div class="cred-line"><span>Mobile:</span> <span class="cred-val">9500022222</span></div>
+          <div class="cred-line"><span>Password:</span> <span class="cred-val">password123</span></div>
+        </div>
+
+        <div class="cred-card">
+          <div class="cred-role">👵 Beneficiary</div>
+          <div class="cred-line"><span>Mobile:</span> <span class="cred-val">8870004020</span></div>
+          <div class="cred-line"><span>Password:</span> <span class="cred-val">password123</span></div>
+        </div>
+
+        <div class="cred-card">
+          <div class="cred-role">🛡️ Nominee</div>
+          <div class="cred-line"><span>Mobile:</span> <span class="cred-val">9000000008</span></div>
+          <div class="cred-line"><span>Password:</span> <span class="cred-val">password123</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-badges">
+      <div class="badge-item">
+        <span>🛡️ Safe &amp; Verified</span>
+      </div>
+      <div class="badge-item">
+        <span>⚡ Latest Build</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        var link = document.getElementById('dlBtn');
+        if (link) {
+          link.click();
+        }
+      }, 600);
+    });
+  </script>
+</body>
+</html>

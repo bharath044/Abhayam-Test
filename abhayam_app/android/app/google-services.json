@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1091577474123",
+    "project_id": "abhayam-67fa1",
+    "storage_bucket": "abhayam-67fa1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1091577474123:android:654fca1199a351fa99b1ce",
+        "android_client_info": {
+          "package_name": "com.divasprik.abhayam"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAO6RnDGUOGGEnFFMLrDikyd9UrEJldlBI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

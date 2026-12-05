@@ -1,0 +1,14 @@
+# Android app identity used by launchers and OEM notification headers.
+# Keep splash/in-app and iOS artwork independent.
+# The manifest uses ic_abhayam_padded: native XML adds padding to this artwork.
+# After replacing branding/notification_logo.png, also copy it to
+# android/app/src/main/res/drawable-nodpi/abhayam_brand_artwork.png.
+flutter_launcher_icons:
+  # Native XML resources now own Android branding. Generating legacy icons here
+  # rewrites android:icon and bypasses the padded white-background drawable.
+  android: false
+  ios: false
+  image_path: "branding/notification_logo.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "branding/notification_logo.png"
+  min_sdk_android: 21

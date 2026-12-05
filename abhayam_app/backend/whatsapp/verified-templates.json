@@ -1,0 +1,532 @@
+{
+  "teleconsult_completed": {
+    "template": {
+      "name": "teleconsultation_completed",
+      "id": "1248261011713274",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Appointment Completed"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour Doctor Tele-Consultation appointment (ID: {{2}}) has been successfully completed.\n\n👨‍⚕️ Doctor: {{3}}\n📅 Date: {{4}}\n🕒 Time Slot: {{5}}\nWe hope the consultation was helpful and that you received the necessary medical guidance. If you require further assistance, please contact the Abhayam team.\n\n24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "appointment_number",
+        "3": "doctor_name",
+        "4": "appointment_date",
+        "5": "time_slot"
+      }
+    }
+  },
+  "teleconsult_cancelled": {
+    "template": {
+      "name": "abhayam_teleconsult_cancelled",
+      "id": "1388696552882781",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Appointment Cancelled"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour Doctor Tele-Consultation appointment (ID: {{2}}) scheduled for {{3}} at {{4}} has been cancelled.\n\n📝 Reason: {{5}}\n\nIf you wish to reschedule or need further medical support, please contact our helpline or re-book through the ABHAYAM App."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "appointment_number",
+        "3": "appointment_date",
+        "4": "time_slot",
+        "5": "reason"
+      }
+    }
+  },
+  "teleconsult_rescheduled": {
+    "template": {
+      "name": "abhayam_teleconsult_rescheduled",
+      "id": "1091133296667163",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Appointment Rescheduled"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour Doctor Tele-Consultation appointment (ID: {{2}}) has been updated with a revised schedule.\n\n👨‍⚕️ Doctor: {{3}}\n📅 New Date: {{4}}\n⏰ New Time Slot: {{5}}\n🎥 Meet Link: {{6}}\n\nPlease join 5 minutes prior to your slot time using the link above."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "appointment_number",
+        "3": "doctor_name",
+        "4": "appointment_date",
+        "5": "time_slot",
+        "6": "meet_url"
+      }
+    }
+  },
+  "nominee_case_completed": {
+    "template": {
+      "name": "abhayam_nominee_case_discharged",
+      "id": "1398013109188770",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Service Completed & Discharged"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nThis is to notify you that the healthcare assistance for your family member {{2}} has been successfully completed and safely discharged.\n\n📋 Case ID: {{3}}\n🏥 Service: {{4}}\n🏨 Hospital: {{5}}\n👤 Assisted By: {{6}}\n✅ Status: Completed & Discharged\n\nThank you for trusting ABHAYAM. Please ensure all discharge medical instructions are followed."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "beneficiary_name",
+        "3": "case_number",
+        "4": "service_type",
+        "5": "hospital_name",
+        "6": "staff_name"
+      }
+    }
+  },
+  "staff_assigned": {
+    "template": {
+      "name": "abhayam_staff_assigned_to_beneficiary",
+      "id": "2294971697742429",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Field Executive Assigned"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nA dedicated ABHAYAM Field Executive has been assigned to assist you for Case {{2}}.\n\n• Field Staff: {{3}}\n• Staff Contact:{{4}}\n• Destination Hospital: {{5}}\n\nOur executive will contact you shortly and guide you through your hospital visit."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "case_number",
+        "3": "staff_name",
+        "4": "staff_phone",
+        "5": "hospital_name"
+      }
+    }
+  },
+  "staff_case_assigned": {
+    "template": {
+      "name": "abhayam_staff_case_assigned",
+      "id": "1633172841857719",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "New Case Allocated to You"
+        },
+        {
+          "type": "BODY",
+          "text": "Hello {{1}},\n\nYou have been allocated a care request by the Coordinator:\n\n• Case ID: {{2}}\n• Beneficiary: {{3}}\n• Contact: {{4}}\n• Hospital: {{5}}\n• Service:{{6}}\n\nPlease open your app to view full details and update your arrival status."
+        },
+        {
+          "type": "FOOTER",
+          "text": "ABHAYAM Field Operations Team"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "case_number",
+        "3": "beneficiary_name",
+        "4": "beneficiary_phone",
+        "5": "hospital_name",
+        "6": "service_type"
+      }
+    }
+  },
+  "coordinator_request_created": {
+    "template": {
+      "name": "abhayam_request_created",
+      "id": "1407152858185981",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "ABHAYAM Care Request Alert"
+        },
+        {
+          "type": "BODY",
+          "text": "Alert: A new care request has been submitted and is awaiting coordinator allocation.\n\n• Case Number: {{1}}\n• Beneficiary: {{2}}\n• Phone: {{3}}\n• Hospital: {{4}}\n• Service Type: {{5}}\n\nPlease open the Coordinator Portal to allocate an available Field Executive or Volunteer."
+        },
+        {
+          "type": "FOOTER",
+          "text": "ABHAYAM Central Coordinator Dispatch"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "case_number",
+        "2": "beneficiary_name",
+        "3": "beneficiary_phone",
+        "4": "hospital_name",
+        "5": "service_type"
+      }
+    }
+  },
+  "welcome": {
+    "template": {
+      "name": "abhayam_welcome_beneficiary",
+      "id": "1609873100583893",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Welcome to ABHAYAM Elder Care"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nThank you for registering with ABHAYAM Elder Healthcare & Support Network.\n\nYour registration is complete:\n• Beneficiary Name: {{2}}\n• Registered Mobile: {{3}}\n• Membership ID: {{4}}\n\nYou can now access Emergency REQ, hospital coordination, and elder care services anytime."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM Foundation"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "recipient_name",
+        "3": "recipient_phone",
+        "4": "beneficiary_code"
+      }
+    }
+  },
+  "case_completed": {
+    "template": {
+      "name": "abhayam_case_completed_feedback",
+      "id": "1398013109188770",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Service Completed - ABHAYAM"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour care request {{2}} at {{3}} has been successfully completed and closed.\n\n• Assisting Staff: {{4}}\n• Status: Discharged / Completed\n\nPlease take a moment to rate our service and share your valuable feedback."
+        },
+        {
+          "type": "FOOTER",
+          "text": "ABHAYAM Elder Care & Foundation"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "case_number",
+        "3": "hospital_name",
+        "4": "staff_name"
+      }
+    }
+  },
+  "other_service_completed": {
+    "template": {
+      "name": "abhayam_care_service_completed",
+      "id": "1398013109188770",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Service Completed"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour ABHAYAM healthcare assistance request (ID: {{2}}) has been successfully completed.\n\n📋 Request ID: {{3}}\n🏥 Service Type: {{4}}\n👤 Assisted By: {{5}}\n✅ Status: Completed & Closed\n\nThank you for trusting ABHAYAM Elder Care Network. If you need further support, please contact our helpline."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "case_number",
+        "3": "case_number",
+        "4": "service_type",
+        "5": "staff_name"
+      }
+    }
+  },
+  "request_created": {
+    "template": {
+      "name": "abhayam_request_created",
+      "id": "1407152858185981",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "ABHAYAM Care Request Alert"
+        },
+        {
+          "type": "BODY",
+          "text": "Alert: A new care request has been submitted and is awaiting coordinator allocation.\n\n• Case Number: {{1}}\n• Beneficiary: {{2}}\n• Phone: {{3}}\n• Hospital: {{4}}\n• Service Type: {{5}}\n\nPlease open the Coordinator Portal to allocate an available Field Executive or Volunteer."
+        },
+        {
+          "type": "FOOTER",
+          "text": "ABHAYAM Central Coordinator Dispatch"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "case_number",
+        "2": "beneficiary_name",
+        "3": "beneficiary_phone",
+        "4": "hospital_name",
+        "5": "service_type"
+      }
+    }
+  },
+  "other_service_created": {
+    "template": {
+      "name": "abhayam_care_request_submitted",
+      "id": "1407152858185981",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Care Request Registered"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour ABHAYAM care request (ID: {{2}} for {{3}}) has been successfully registered.\n\n📋 Request ID: {{4}}\n🏥 Requested Service: {{5}}\n📅 Request Date: {{6}}\n\nOur Medical Coordination team is reviewing your request and will assign a Field Executive shortly.\n\nThank you for trusting ABHAYAM."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "case_number",
+        "3": "service_type",
+        "4": "case_number",
+        "5": "service_type",
+        "6": "request_date"
+      }
+    }
+  },
+  "teleconsult_scheduled": {
+    "template": {
+      "name": "abhayam_teleconsultation_scheduled",
+      "id": "1293936162719656",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Doctor Consultation Confirmed"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour ABHAYAM Doctor Tele-Consultation has been successfully scheduled.\n\nAppointment Details:\n• Doctor: {{2}}\n• Specialization: {{3}}\n• Date & Time Slot: {{4}}\n\nPlease click the button below to join the video consultation via Google Meet at your scheduled time.\n\nKindly keep your previous medical reports and prescriptions ready."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM Healthcare"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "doctor_name",
+        "3": "specialization",
+        "4": "appointment_date_time"
+      }
+    }
+  },
+  "case_cancelled": {
+    "template": {
+      "name": "abhayam_care_request_cancelled",
+      "id": "1458531412804332",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Care Request Cancelled"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour ABHAYAM care request (ID: {{2}}) for {{3}} at {{4}} has been cancelled.\n\n✏️ Reason: {{5}}\n\nIf you need further assistance, please contact our 24/7 helpline or re-request in the app."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "case_number",
+        "3": "service_type",
+        "4": "hospital_name",
+        "5": "reason"
+      }
+    }
+  },
+  "other_service_cancelled": {
+    "template": {
+      "name": "abhayam_care_request_cancelled",
+      "id": "1458531412804332",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Care Request Cancelled"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour ABHAYAM care request (ID: {{2}}) for {{3}} at {{4}} has been cancelled.\n\n✏️ Reason: {{5}}\n\nIf you need further assistance, please contact our 24/7 helpline or re-request in the app."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "case_number",
+        "3": "service_type",
+        "4": "hospital_name",
+        "5": "reason"
+      }
+    }
+  },
+  "donation_receipt": {
+    "template": {
+      "name": "abhayam_donation_receipt",
+      "id": "1407152858185981",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Official Donation Receipt"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nThank you for your noble contribution of {{2}} to ABHAYAM (Bhuvana Dharmam Trust) for {{3}}.\n\n📋 Receipt No: {{4}}\n📅 Date: {{5}}\n\n📄 Download your official Abhayam receipt (PDF) here:\n{{6}}\n\nWith sincere gratitude,\nABHAYAM · Bhuvana Dharmam Trust"
+        },
+        {
+          "type": "FOOTER",
+          "text": "Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "amount",
+        "3": "purpose",
+        "4": "receipt_number",
+        "5": "receipt_date",
+        "6": "receipt_url"
+      }
+    }
+  }
+}

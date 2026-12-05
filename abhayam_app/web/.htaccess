@@ -1,0 +1,29 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Enable GZIP compression for ultra-fast download
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript application/json application/wasm
+</IfModule>
+
+# Always validate HTML and bootstrap JS so updates are immediate
+<FilesMatch "^(index\.html|flutter_bootstrap\.js)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+  </IfModule>
+</FilesMatch>
+
+# Allow browser caching for large compiled bundles, images, wasm and fonts for fast loading
+<FilesMatch "\.(js|wasm|png|jpg|jpeg|svg|woff|woff2|otf|ttf)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=3600"
+  </IfModule>
+</FilesMatch>

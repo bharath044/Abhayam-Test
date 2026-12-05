@@ -1,0 +1,66 @@
+# Miscellaneous
+*.log
+*.pyc
+.DS_Store
+__pycache__/
+
+# Flutter & Dart build artifacts
+.dart_tool/
+.pub-cache/
+.pub/
+build/
+**/build/
+**/.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Android / Gradle / Kotlin caches & signing secrets
+**/.gradle/
+**/.kotlin/
+**/key.properties
+**/local.properties
+**/*.keystore
+**/*.jks
+
+# Dependencies
+**/vendor/
+**/node_modules/
+
+# IDEs & Deploy metadata
+.idea/
+*.iml
+.vscode/
+.vercel
+**/.vercel/
+
+# Secrets & Environment files
+.env
+**/.env
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+/google-services.json
+
+# Non-code artifacts, binaries, exports, temp & scratch files
+releases/
+**/releases/
+scratch/
+**/scratch/
+playstore_assets/
+smartfoundry/
+reports_backend/
+*.apk
+*.aab
+*.pdf
+*.zip
+*.tar.gz
+*.xlsx
+*.xls
+*.bak
+debug_*.py
+scratch_*.py
+test_*.py
+temp_*
+abhayam_app/scratch_*.txt
+abhayam_app/*.png
+abhayam_app/backend/clean_data.php
+abhayam_app/backend/do_wipe_v1.php

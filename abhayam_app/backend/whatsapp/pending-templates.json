@@ -1,0 +1,400 @@
+{
+  "nominee_request_created": {
+    "template": {
+      "name": "abhayam_nominee_request_alert",
+      "id": "2832142193892956",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "ABHAYAM Family Care Alert"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nA healthcare service request has been initiated for your registered family member {{2}}.\n\n📋 Request ID: {{3}}\n🏥 Service Required: {{4}}\n🏨 Hospital Hub: {{5}}\n📝 Reason / Details: {{6}}\n\nOur ABHAYAM field executive team has been dispatched. You can track real-time updates and staff contact details on the app."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "beneficiary_name",
+        "3": "case_number",
+        "4": "service_type",
+        "5": "hospital_name",
+        "6": "reason"
+      }
+    },
+    "blocked_reason": "This template says staff has been dispatched, but this event currently fires at request creation before assignment. Requires a matching pre-assignment template or a confirmed dispatched trigger. Current caller also lacks service_type and reason.",
+    "enabled": false
+  },
+  "request_created": {
+    "template": {
+      "name": "abhayam_service_request_created",
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "ABHAYAM Request Confirmed"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour healthcare service request has been successfully registered with ABHAYAM. Our medical coordination team is attending to your request.\n\n📋 Request ID: {{2}}\n🏥 Service Type: {{3}}\n🏨 Hospital Hub: {{4}}\n📅 Date: {{5}}\n\nOur assigned Field Executive will contact and assist you shortly."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "case_number",
+        "3": "service_type",
+        "4": "hospital_name",
+        "5": "request_date"
+      }
+    },
+    "blocked_reason": "Exact ID not visible for this name. Earlier row starts abhayam_request_crea, not abhayam_service_request_created; do not reuse its ID without confirmation.",
+    "enabled": false
+  },
+  "teleconsult_scheduled": {
+    "template": {
+      "name": "abhayam_teleconsultation_scheduled",
+      "id": "1293936162719656",
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Doctor Consultation Confirmed"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour ABHAYAM Doctor Tele-Consultation has been successfully scheduled.\n\nAppointment Details:\n• Doctor: {{2}}\n• Specialization: {{3}}\n• Date & Time Slot: {{4}}\n\nPlease click the button below to join the video consultation via Google Meet at your scheduled time.\n\nKindly keep your previous medical reports and prescriptions ready."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM Healthcare"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Join Google Meet",
+              "url": null
+            }
+          ]
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "doctor_name",
+        "3": "specialization",
+        "4": "appointment_date_time"
+      }
+    },
+    "blocked_reason": "Screenshot shows button label only. Need approved URL, whether static/dynamic, and placeholder position; do not guess or omit the Meet button.",
+    "enabled": false
+  },
+  "case_completed": {
+    "enabled": false,
+    "blocked_reason": "Body and variable order confirmed by screenshots on 2026-09-28. Full template ID is hidden; awaiting exact ID.",
+    "template": {
+      "name": "abhayam_case_completed_feedback",
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Service Completed - ABHAYAM"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour care request {{2}} at {{3}} has been successfully completed and closed.\n\n• Assisting Staff: {{4}}\n• Status: Discharged / Completed\n\nPlease take a moment to rate our service and share your valuable feedback."
+        },
+        {
+          "type": "FOOTER",
+          "text": "ABHAYAM Elder Care & Foundation"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "case_number",
+        "3": "hospital_name",
+        "4": "staff_name"
+      }
+    }
+  },
+  "case_cancelled": {
+    "template": {
+      "name": null,
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": []
+    },
+    "bindings": {},
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "nominee_case_cancelled": {
+    "template": {
+      "name": null,
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": []
+    },
+    "bindings": {},
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "staff_case_cancelled": {
+    "template": {
+      "name": null,
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": []
+    },
+    "bindings": {},
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "coordinator_case_cancelled": {
+    "template": {
+      "name": null,
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": []
+    },
+    "bindings": {},
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "teleconsult_requested": {
+    "template": {
+      "name": null,
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": []
+    },
+    "bindings": {},
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "case_status": {
+    "template": {
+      "name": null,
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": []
+    },
+    "bindings": {},
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "doctor_teleconsult_scheduled": {
+    "template": {
+      "name": null,
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": []
+    },
+    "bindings": {},
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "doctor_teleconsult_rescheduled": {
+    "template": {
+      "name": null,
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": []
+    },
+    "bindings": {},
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "teleconsultation_cancelled": {
+    "template": {
+      "name": "abhayam_teleconsult_cancelled",
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Appointment Cancelled"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour Doctor Tele-Consultation appointment (ID: {{2}}) scheduled for {{3}} at {{4}} has been cancelled.\n\n📝 Reason: {{5}}\n\nIf you wish to reschedule or need further medical support, please contact our helpline or re-book through the ABHAYAM App."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "appointment_number",
+        "3": "appointment_date",
+        "4": "time_slot",
+        "5": "reason"
+      }
+    },
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "other_service_created": {
+    "enabled": false,
+    "blocked_reason": "Body and variable order confirmed by screenshots on 2026-09-28. Full template ID is hidden; awaiting exact ID.",
+    "template": {
+      "name": "abhayam_care_request_submitted",
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Care Request Registered"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour ABHAYAM care request (ID: {{2}} for{{3}}) has been successfully registered.\n\n📋 Request ID: {{4}}\n🏥 Requested Service: {{5}}\n📅 Request Date: {{6}}\n\nOur Medical Coordination team is reviewing your request and will assign a Field Executive shortly.\n\nThank you for trusting ABHAYAM."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "case_number",
+        "3": "service_type",
+        "4": "case_number",
+        "5": "service_type",
+        "6": "request_date"
+      }
+    }
+  },
+  "service_request_created": {
+    "template": {
+      "name": null,
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": []
+    },
+    "bindings": {},
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "other_service_cancelled": {
+    "template": {
+      "name": null,
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": []
+    },
+    "bindings": {},
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "service_request_cancelled": {
+    "template": {
+      "name": null,
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "UNVERIFIED",
+      "components": []
+    },
+    "bindings": {},
+    "enabled": false,
+    "blocked_reason": "Previous mapping used an unrelated template or unverified ID/variables. Requires exact approved template for this event and audience."
+  },
+  "other_service_completed": {
+    "enabled": false,
+    "blocked_reason": "Body and variable order confirmed by screenshots on 2026-09-28. Full template ID is hidden; awaiting exact ID.",
+    "template": {
+      "name": "abhayam_care_service_completed",
+      "id": null,
+      "language": "en_US",
+      "category": "UTILITY",
+      "status": "APPROVED",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Service Completed"
+        },
+        {
+          "type": "BODY",
+          "text": "Dear {{1}},\n\nYour ABHAYAM healthcare assistance request (ID: {{2}} has been successfully completed.\n\n📋 Request ID: {{3}}\n🏥 Service Type: {{4}}\n👤 Assisted By: {{5}}\n✅ Status: Completed & Closed\n\nThank you for trusting ABHAYAM Elder Care Network. If you need further support, please contact our helpline."
+        },
+        {
+          "type": "FOOTER",
+          "text": "24/7 Helpline: +91 95146 92026 | ABHAYAM"
+        }
+      ]
+    },
+    "bindings": {
+      "body": {
+        "1": "recipient_name",
+        "2": "case_number",
+        "3": "case_number",
+        "4": "service_type",
+        "5": "staff_name"
+      }
+    }
+  }
+}

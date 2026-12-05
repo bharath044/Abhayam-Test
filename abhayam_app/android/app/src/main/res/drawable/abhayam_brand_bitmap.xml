@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep the white backing WITH the artwork, even when a device displays only
+     the adaptive foreground instead of the complete adaptive icon. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/white" />
+    <item>
+        <bitmap android:src="@drawable/abhayam_brand_artwork"
+            android:gravity="fill" android:filter="true" />
+    </item>
+</layer-list>

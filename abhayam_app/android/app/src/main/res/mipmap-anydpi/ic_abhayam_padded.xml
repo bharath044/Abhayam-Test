@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/white" />
+    <item>
+        <inset android:drawable="@drawable/abhayam_brand_bitmap"
+            android:insetLeft="17%" android:insetTop="17%"
+            android:insetRight="17%" android:insetBottom="17%" />
+    </item>
+</layer-list>
